@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة مقعدي</title>
+<meta name="description" content="منصة مقعدي: الحصص المباشرة والدروس والاختبارات والواجبات في مكان واحد.">
+<meta name="theme-color" content="#0f5e5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مقعدي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#0f5e5c}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;overflow:hidden}
+#splash{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#fff;text-align:center;padding:24px}
+#splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#splash b{font-size:26px}
+#splash span{opacity:.85;font-size:16px}
+#direct{display:none;margin-top:10px;color:#0f5e5c;background:#f0b93a;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:bold}
+#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;background:#fff;opacity:0;transition:opacity .3s}
+#app.on{opacity:1}
+#floor{position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#fff}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><b>منصة مقعدي</b><span>أجهّز مقعدك…</span><a id="direct" href="https://script.google.com/macros/s/AKfycbxRL2AMgPF1ad9pqUY9VhFxP48atBMzW991irPwMU9CVY8BdfqlxsxzApgoNWjPI5kIzw/exec" target="_top">افتح المنصة</a></div>
+<div id="floor"></div>
+<iframe id="app" title="منصة مقعدي" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbxRL2AMgPF1ad9pqUY9VhFxP48atBMzW991irPwMU9CVY8BdfqlxsxzApgoNWjPI5kIzw/exec"></iframe>
+<script>
+(function () {
+  var f = document.getElementById('app');
+  f.addEventListener('load', function () { f.classList.add('on'); });
+  setTimeout(function () { if (!f.classList.contains('on')) document.getElementById('direct').style.display = 'inline-block'; }, 12000);
+})();
+</script>
+</body>
+</html>
