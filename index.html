@@ -14,27 +14,51 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-html,body{margin:0;height:100%;background:#0f5e5c}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;overflow:hidden}
-#splash{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#fff;text-align:center;padding:24px}
-#splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-#splash b{font-size:26px}
-#splash span{opacity:.85;font-size:16px}
-#direct{display:none;margin-top:10px;color:#0f5e5c;background:#f0b93a;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:bold}
-#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;background:#fff;opacity:0;transition:opacity .3s}
-#app.on{opacity:1}
-#floor{position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#fff}
+html,body{margin:0;min-height:100%;background:#0f5e5c;color:#fff}
+body{font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;display:grid;place-items:center;min-height:100vh;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 28px);text-align:center}
+main{width:100%;max-width:420px}
+.logo{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+h1{font-size:30px;margin:16px 0 4px}
+.sub{margin:0;opacity:.85;font-size:17px}
+.go{display:block;margin:28px auto 0;background:#f0b93a;color:#0f5e5c;font-weight:700;font-size:19px;text-decoration:none;padding:16px 20px;border-radius:16px;max-width:320px}
+.go:active{transform:translateY(1px)}
+#opening{display:none;margin-top:18px;opacity:.85}
+.install{display:none;margin-top:28px;background:rgba(255,255,255,.1);border-radius:16px;padding:16px 18px;text-align:right;font-size:15px;line-height:1.9}
+.install b{display:block;margin-bottom:2px;color:#f0b93a;font-size:16px}
+.install ol{margin:0;padding-inline-start:20px}
+.sh{display:inline-block;width:15px;height:19px;vertical-align:-4px}
 </style>
 </head>
 <body>
-<div id="splash"><img src="icon-192.png" alt=""><b>منصة مقعدي</b><span>أجهّز مقعدك…</span><a id="direct" href="https://script.google.com/macros/s/AKfycbxRL2AMgPF1ad9pqUY9VhFxP48atBMzW991irPwMU9CVY8BdfqlxsxzApgoNWjPI5kIzw/exec" target="_top">افتح المنصة</a></div>
-<div id="floor"></div>
-<iframe id="app" title="منصة مقعدي" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbxRL2AMgPF1ad9pqUY9VhFxP48atBMzW991irPwMU9CVY8BdfqlxsxzApgoNWjPI5kIzw/exec"></iframe>
+<main>
+<img class="logo" src="icon-192.png" alt="">
+<h1>منصة مقعدي</h1>
+<p class="sub">مقعدك محجوز في كل حصة</p>
+<p id="opening">أفتح المنصة…</p>
+<a class="go" id="go" href="https://script.google.com/macros/s/AKfycbxRL2AMgPF1ad9pqUY9VhFxP48atBMzW991irPwMU9CVY8BdfqlxsxzApgoNWjPI5kIzw/exec">ادخل المنصة</a>
+<div class="install" id="ios"><b>ثبّت «مقعدي» على جوالك</b><ol>
+<li>اضغط زر المشاركة <svg class="sh" viewBox="0 0 15 19" aria-hidden="true"><path d="M7.5 1v11M3.5 5 7.5 1l4 4M1.5 9v8.5h12V9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> أسفل الشاشة.</li>
+<li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+<li>اضغط «إضافة»، فيظهر «مقعدي» بين تطبيقاتك.</li></ol></div>
+<div class="install" id="android"><b>ثبّت «مقعدي» على جوالك</b><ol>
+<li>اضغط قائمة ⋮ أعلى المتصفح.</li>
+<li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li></ol></div>
+</main>
 <script>
 (function () {
-  var f = document.getElementById('app');
-  f.addEventListener('load', function () { f.classList.add('on'); });
-  setTimeout(function () { if (!f.classList.contains('on')) document.getElementById('direct').style.display = 'inline-block'; }, 12000);
+  var APP = document.getElementById('go').href;
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (standalone) {
+    var first = true;
+    try { first = !sessionStorage.getItem('mq-open'); sessionStorage.setItem('mq-open', '1'); } catch (e) {}
+    if (first) { document.getElementById('opening').style.display = 'block'; location.replace(APP); }
+    return;
+  }
+  if (ios) document.getElementById('ios').style.display = 'block';
+  else if (android) document.getElementById('android').style.display = 'block';
 })();
 </script>
 </body>
